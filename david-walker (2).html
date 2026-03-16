@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>David Walker — Abolitionist &amp; Freedom Fighter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:        #150f05;
+      --parchment:  #f4edda;
+      --aged:       #e2cfa0;
+      --cream:      #faf7ef;
+      --sepia:      #7a5c18;
+      --gold:       #c8932a;
+      --rust:       #8c2800;
+      --brown:      #2b1700;
+      --mid-brown:  #4a2d00;
+      --warm-gray:  #9a8e7a;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content:'';
+      position:fixed; inset:0; pointer-events:none; z-index:9000;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity:.45;
+    }
+
+    /* NAV */
+    #navbar {
+      position:fixed; top:0; width:100%; z-index:8000;
+      background:var(--brown);
+      border-bottom:2px solid var(--gold);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 2.5rem; height:58px;
+    }
+    .nav-logo {
+      font-family:'Cinzel',serif; font-size:.95rem; font-weight:600;
+      color:var(--gold); letter-spacing:.1em; text-decoration:none;
+    }
+    .nav-links { display:flex; list-style:none; }
+    .nav-links a {
+      display:block; padding:0 .85rem; height:58px; line-height:58px;
+      color:var(--parchment); text-decoration:none;
+      font-family:'Lora',serif; font-size:.78rem; letter-spacing:.1em;
+      text-transform:uppercase;
+      border-bottom:3px solid transparent;
+      transition:color .2s, border-color .2s;
+    }
+    .nav-links a:hover { color:var(--gold); border-bottom-color:var(--gold); }
+
+    /* HERO */
+    #home {
+      min-height:100vh; position:relative;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--brown); padding:80px 2rem 4rem; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background:radial-gradient(ellipse 90% 70% at 50% 40%,#3d1e00 0%,#1c0a00 55%,#0d0500 100%);
+    }
+    .hero-ruled {
+      position:absolute; inset:0;
+      background-image:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(200,147,42,.06) 38px,rgba(200,147,42,.06) 39px);
+    }
+    .hero-content { position:relative; text-align:center; max-width:780px; }
+
+    .hero-eyebrow {
+      font-family:'Lora',serif; font-style:italic;
+      color:var(--gold); font-size:.88rem; letter-spacing:.22em;
+      text-transform:uppercase; margin-bottom:1.4rem;
+      opacity:0; animation:riseIn .9s .15s ease forwards;
+    }
+    .hero-title {
+      font-family:'Playfair Display',serif; font-weight:900;
+      font-size:clamp(3.8rem,10vw,7.5rem); color:var(--parchment);
+      line-height:.95; letter-spacing:-.01em;
+      opacity:0; animation:riseIn .9s .35s ease forwards;
+    }
+    .hero-sub {
+      font-family:'Cinzel',serif; font-size:clamp(.7rem,1.5vw,.9rem);
+      color:var(--gold); letter-spacing:.3em; text-transform:uppercase;
+      margin-top:1rem; margin-bottom:1.8rem;
+      opacity:0; animation:riseIn .9s .55s ease forwards;
+    }
+    .hero-rule {
+      width:140px; height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      margin:0 auto 1.8rem;
+      opacity:0; animation:riseIn .9s .7s ease forwards;
+    }
+    .hero-quote-text {
+      font-style:italic; color:var(--aged);
+      font-size:clamp(1rem,2vw,1.25rem); line-height:1.75;
+      max-width:580px; margin:0 auto 2.2rem;
+      opacity:0; animation:riseIn .9s .85s ease forwards;
+    }
+    .hero-quote-text cite {
+      display:block; font-style:normal;
+      font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--gold); margin-top:.7rem; font-family:'Lora',serif;
+    }
+    .hero-cta {
+      display:inline-block;
+      border:1px solid var(--gold); color:var(--gold);
+      font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.2em;
+      text-transform:uppercase; padding:.7rem 1.8rem; text-decoration:none;
+      transition:background .25s,color .25s;
+      opacity:0; animation:riseIn .9s 1.05s ease forwards;
+    }
+    .hero-cta:hover { background:var(--gold); color:var(--brown); }
+
+    @keyframes riseIn {
+      from { opacity:0; transform:translateY(18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* SECTION COMMONS */
+    .section { padding:5.5rem 2rem; }
+    .section-inner { max-width:960px; margin:0 auto; }
+    .label {
+      font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--sepia); margin-bottom:.4rem;
+    }
+    .heading {
+      font-family:'Playfair Display',serif; font-weight:700;
+      font-size:clamp(1.9rem,4.5vw,3rem); color:var(--brown);
+      line-height:1.15; margin-bottom:1.2rem;
+    }
+    .gold-rule { width:60px; height:2px; background:var(--gold); margin-bottom:2rem; }
+    .prose p + p { margin-top:1.1em; }
+
+    /* BIOGRAPHY */
+    #biography { background:var(--parchment); border-top:1px solid var(--aged); }
+
+    .bio-layout {
+      display:grid; grid-template-columns:320px 1fr;
+      gap:4rem; align-items:start; margin-top:2rem;
+    }
+    .bio-portrait-wrap img {
+      width:100%; display:block;
+      border:4px solid var(--aged);
+      filter:sepia(30%) contrast(1.05);
+    }
+    .portrait-caption {
+      background:var(--brown); color:var(--aged);
+      font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+      padding:.6rem 1rem; font-family:'Lora',serif; font-style:italic;
+    }
+    .bio-facts {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:.8rem; margin-top:1.5rem;
+    }
+    .fact-chip {
+      background:var(--cream); border-left:3px solid var(--gold); padding:.65rem 1rem;
+    }
+    .fact-chip .fk {
+      font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:.15em;
+      text-transform:uppercase; color:var(--sepia); display:block;
+    }
+    .fact-chip .fv {
+      font-family:'Playfair Display',serif; font-size:.92rem;
+      color:var(--brown); font-weight:600;
+    }
+
+    /* ACHIEVEMENTS */
+    #achievements { background:var(--brown); color:var(--parchment); }
+    #achievements .heading { color:var(--parchment); }
+    #achievements .label  { color:var(--gold); }
+
+    .achieve-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.5rem; margin-top:2rem;
+    }
+    .achieve-card {
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(200,147,42,.2);
+      padding:2rem 1.5rem; position:relative; overflow:hidden;
+      transition:border-color .3s,background .3s;
+    }
+    .achieve-card::after {
+      content:''; position:absolute; top:0; left:0; width:100%; height:3px;
+      background:var(--gold); transform:scaleX(0); transform-origin:left;
+      transition:transform .3s;
+    }
+    .achieve-card:hover::after { transform:scaleX(1); }
+    .achieve-card:hover { border-color:rgba(200,147,42,.5); background:rgba(255,255,255,.07); }
+    .achieve-num {
+      font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:900;
+      color:rgba(200,147,42,.15); line-height:1; margin-bottom:.5rem;
+    }
+    .achieve-card h3 {
+      font-family:'Playfair Display',serif; font-size:1.05rem;
+      color:var(--gold); margin-bottom:.6rem;
+    }
+    .achieve-card p { font-size:.88rem; color:var(--aged); line-height:1.7; }
+
+    /* THE APPEAL */
+    #appeal { background:var(--cream); }
+
+    .appeal-top {
+      display:grid; grid-template-columns:1fr 340px;
+      gap:3.5rem; align-items:start; margin-top:2rem;
+    }
+    .appeal-img img {
+      width:100%; border:3px solid var(--aged);
+      filter:sepia(20%) contrast(1.08); display:block;
+    }
+    .appeal-blockquote {
+      margin:2.5rem 0; padding:2rem 2.5rem;
+      border-left:4px solid var(--rust);
+      background:rgba(140,40,0,.05);
+    }
+    .appeal-blockquote q {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:1.1rem; color:var(--rust); line-height:1.7;
+    }
+    .appeal-blockquote cite {
+      display:block; margin-top:.8rem;
+      font-size:.75rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--sepia); font-family:'Lora',serif;
+    }
+    .articles-grid {
+      display:grid; grid-template-columns:repeat(2,1fr);
+      gap:1.2rem; margin-top:2rem;
+    }
+    .article-box {
+      border-left:3px solid var(--rust); padding:1.2rem 1.5rem;
+      background:var(--parchment);
+    }
+    .art-num {
+      font-family:'Cinzel',serif; font-size:.65rem;
+      letter-spacing:.2em; text-transform:uppercase;
+      color:var(--rust); margin-bottom:.4rem;
+    }
+    .article-box h4 {
+      font-family:'Playfair Display',serif;
+      font-size:1rem; color:var(--brown); margin-bottom:.5rem;
+    }
+    .article-box p { font-size:.87rem; color:#3a2410; }
+
+    /* GALLERY */
+    #gallery { background:var(--brown); padding:5.5rem 2rem; }
+    #gallery .heading { color:var(--parchment); }
+    #gallery .label  { color:var(--gold); }
+
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      grid-auto-rows:220px;
+      gap:10px; margin-top:2rem;
+    }
+    .g-item {
+      overflow:hidden; position:relative;
+      background:var(--mid-brown); cursor:pointer;
+    }
+    .g-item img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      filter:sepia(25%) contrast(1.05) brightness(.95);
+      transition:transform .5s ease,filter .4s ease;
+    }
+    .g-item:hover img { transform:scale(1.06); filter:sepia(0%) contrast(1.1) brightness(1.02); }
+    .g-caption {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent,rgba(0,0,0,.82));
+      color:#e8d8a8; font-size:.72rem; letter-spacing:.07em;
+      padding:2rem .9rem .7rem;
+      font-family:'Lora',serif; font-style:italic;
+      transform:translateY(100%); transition:transform .35s ease;
+    }
+    .g-item:hover .g-caption { transform:translateY(0); }
+    .g-tall { grid-row:span 2; }
+    .g-wide { grid-column:span 2; }
+
+    /* LIGHTBOX */
+    #lightbox {
+      display:none; position:fixed; inset:0; z-index:9999;
+      background:rgba(0,0,0,.92); align-items:center; justify-content:center;
+    }
+    #lightbox.open { display:flex; }
+    #lightbox img { max-width:88vw; max-height:88vh; border:3px solid var(--gold); }
+    #lb-close {
+      position:absolute; top:1.5rem; right:2rem;
+      color:var(--gold); font-size:2rem; cursor:pointer;
+      font-family:'Playfair Display',serif; line-height:1;
+    }
+    #lb-cap {
+      position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+      color:var(--aged); font-family:'Lora',serif; font-style:italic;
+      font-size:.85rem; letter-spacing:.05em;
+    }
+
+    /* ACTION PLAN */
+    #action { background:var(--parchment); }
+
+    .action-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.5rem; margin-top:2rem;
+    }
+    .action-card {
+      background:var(--cream); border:1px solid var(--aged); padding:2rem;
+      transition:transform .25s,box-shadow .25s;
+    }
+    .action-card:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(0,0,0,.1); }
+    .action-num {
+      font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900;
+      color:rgba(122,92,24,.18); line-height:1; margin-bottom:.4rem;
+    }
+    .action-card h3 {
+      font-family:'Playfair Display',serif; font-size:1.05rem;
+      color:var(--rust); margin-bottom:.5rem;
+    }
+    .action-card p { font-size:.88rem; color:#3a2410; }
+    .action-card a {
+      display:inline-block; margin-top:.8rem;
+      font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--rust); text-decoration:none;
+      border-bottom:1px solid currentColor; padding-bottom:1px;
+      transition:color .2s; font-family:'Lora',serif;
+    }
+    .action-card a:hover { color:var(--sepia); }
+
+    /* FURTHER READING */
+    #reading { background:var(--cream); }
+
+    .reading-list {
+      list-style:none; margin-top:2rem;
+      display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+    }
+    .reading-list li {
+      background:var(--parchment); border-left:3px solid var(--sepia);
+      padding:1.1rem 1.4rem; transition:border-color .2s;
+    }
+    .reading-list li:hover { border-left-color:var(--gold); }
+    .reading-list a {
+      font-family:'Playfair Display',serif; font-weight:700;
+      font-size:1rem; color:var(--rust); text-decoration:none;
+      display:block; margin-bottom:.2rem;
+    }
+    .reading-list a:hover { text-decoration:underline; }
+    .rdesc { font-size:.8rem; color:var(--warm-gray); font-style:italic; }
+    .rtype {
+      display:inline-block; margin-top:.4rem;
+      font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--sepia);
+      border:1px solid var(--aged); padding:.15rem .5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background:var(--brown); color:var(--aged);
+      text-align:center; padding:2.5rem 2rem;
+      border-top:2px solid var(--gold);
+      font-size:.82rem; font-family:'Lora',serif;
+    }
+    footer strong { color:var(--gold); }
+
+    /* RESPONSIVE */
+    @media(max-width:860px){
+      .bio-layout { grid-template-columns:1fr; }
+      .bio-portrait-wrap { max-width:360px; }
+      .achieve-grid,.action-grid { grid-template-columns:1fr 1fr; }
+      .appeal-top { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-auto-rows:200px; }
+      .g-tall { grid-row:span 1; }
+      .g-wide { grid-column:span 1; }
+      .reading-list { grid-template-columns:1fr; }
+    }
+    @media(max-width:540px){
+      .achieve-grid,.action-grid,.articles-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr; }
+      .bio-facts { grid-template-columns:1fr; }
+      .nav-links a { padding:0 .45rem; font-size:.67rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">David Walker</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#biography">Biography</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#appeal">The Appeal</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#action">Action Plan</a></li>
+    <li><a href="#reading">Further Reading</a></li>
+  </ul>
+</nav>
+
+<!-- HOME / HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ruled"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">September 28, 1796 &nbsp;·&nbsp; August 6, 1830</div>
+    <h1 class="hero-title">David<br>Walker</h1>
+    <div class="hero-sub">Abolitionist &nbsp;·&nbsp; Author &nbsp;·&nbsp; Freedom Fighter</div>
+    <div class="hero-rule"></div>
+    <p class="hero-quote-text">
+      "America is more our country, than it is the whites — we have enriched it with our blood and tears."
+      <cite>— Walker's Appeal, 1829</cite>
+    </p>
+    <a class="hero-cta" href="#biography">Discover His Story</a>
+  </div>
+</section>
+
+<!-- BIOGRAPHY -->
+<section id="biography" class="section">
+  <div class="section-inner">
+    <div class="label">Who He Was</div>
+    <h2 class="heading">Biography</h2>
+    <div class="gold-rule"></div>
+
+    <div class="bio-layout">
+      <div class="bio-portrait-wrap">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/DavidWalker.jpg/440px-DavidWalker.jpg"
+          alt="Portrait believed to be David Walker, ca. 1830"
+          onerror="this.onerror=null;this.src='https://cdn.britannica.com/72/172-050-52614E40/David-Walker.jpg';"
+        />
+        <div class="portrait-caption">Portrait believed to be David Walker, ca. 1830</div>
+        <div class="bio-facts">
+          <div class="fact-chip"><span class="fk">Born</span><span class="fv">Sept. 28, 1796</span></div>
+          <div class="fact-chip"><span class="fk">Birthplace</span><span class="fv">Wilmington, NC</span></div>
+          <div class="fact-chip"><span class="fk">Died</span><span class="fv">Aug. 6, 1830</span></div>
+          <div class="fact-chip"><span class="fk">Settled in</span><span class="fv">Boston, MA</span></div>
+          <div class="fact-chip"><span class="fk">Known For</span><span class="fv">Walker's Appeal</span></div>
+          <div class="fact-chip"><span class="fk">Status at Birth</span><span class="fv">Born Free</span></div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>David Walker was born on September 28, 1796, in Wilmington, North Carolina. His father was enslaved, but because his mother was free, Walker inherited her legal status — born free into a nation built on chains. Yet freedom on paper did not shield him from witnessing the full brutality of slavery. He traveled extensively across the American South and West, observing firsthand the depths of racial oppression in every corner of the country.</p>
+        <p>By 1825, Walker had settled in Boston, Massachusetts, where he opened a used clothing store near the waterfront on Brattle Street. Boston's Beacon Hill was home to a vibrant free Black community, and Walker quickly became one of its most prominent voices. He joined the Methodist May Street Church, allied himself with abolitionist minister Rev. Samuel Snowden, participated in the Prince Hall Masons, and served in the Massachusetts General Colored Association — considered the first Black abolitionist organization in the country.</p>
+        <p>He also became a principal subscription agent for <em>Freedom's Journal</em>, the first African American-owned newspaper in the United States. Walker understood the power of the written word — and in 1829, he wielded it with devastating force. His <em>Appeal to the Coloured Citizens of the World</em> was unlike anything published before: fiery, learned, and unapologetic in its call for Black resistance and liberation.</p>
+        <p>Southern states reacted with panic. Laws banning the pamphlet were passed across the South. A $1,000 bounty was placed on Walker's head — $10,000 if captured alive. He refused to flee. David Walker died in Boston on August 6, 1830, at just 33 years old. His son, Edward G. Walker, became the first Black man elected to the Massachusetts General Assembly in 1866.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="section">
+  <div class="section-inner">
+    <div class="label">What He Accomplished</div>
+    <h2 class="heading">Achievements</h2>
+    <div class="gold-rule"></div>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <div class="achieve-num">01</div>
+        <h3>Walker's Appeal (1829)</h3>
+        <p>Published one of the most radical abolitionist documents in American history — 76 pages calling for immediate abolition, Black unity, and resistance. Three editions appeared within a year.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">02</div>
+        <h3>Pioneer of Black Nationalism</h3>
+        <p>Scholars identify the Appeal as an ideological cornerstone of Black Nationalist thought. Walker envisioned Black self-governance and full citizenship decades before such ideas entered mainstream discourse.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">03</div>
+        <h3>Freedom's Journal</h3>
+        <p>Served as the Boston subscription agent and contributor for <em>Freedom's Journal</em> (1827) — the first African American-owned newspaper in the United States.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">04</div>
+        <h3>Clandestine Distribution</h3>
+        <p>Invented a covert system of sewing pamphlets into sailors' clothing to smuggle the Appeal into the censored South — a bold act of resistance that put his life at daily risk.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">05</div>
+        <h3>Challenged Thomas Jefferson</h3>
+        <p>Directly refuted Jefferson's published claims of Black inferiority, using Scripture, logic, and history to assert the full intellectual and moral equality of African Americans.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">06</div>
+        <h3>Shaped Generations of Activists</h3>
+        <p>Walker influenced William Lloyd Garrison, Frederick Douglass, Henry Highland Garnet, and Maria Stewart — his ideas echoing through two centuries of freedom struggle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE APPEAL -->
+<section id="appeal" class="section">
+  <div class="section-inner">
+    <div class="label">His Masterwork</div>
+    <h2 class="heading">Walker's Appeal (1829)</h2>
+    <div class="gold-rule"></div>
+
+    <div class="appeal-top">
+      <div class="prose">
+        <p>Published on his birthday, September 28, 1829, the full title was: <em>Walker's Appeal, in Four Articles; Together with a Preamble, to the Coloured Citizens of the World, but in Particular and Very Expressly to Those of the United States of America.</em></p>
+        <p>Over 76 pages, Walker used Scripture, the Declaration of Independence, and searing firsthand observation to construct a moral case against slavery that could not be answered — only silenced. He did not call for patience. He demanded immediate resistance and dignity without apology.</p>
+        <p>When copies reached Georgia via Walker's sailor network, Savannah's mayor wrote to Boston's mayor demanding suppression. Virginia, Georgia, North Carolina, and Louisiana passed emergency laws banning abolitionist literature and criminalizing Black literacy. Georgia offered $1,000 for Walker's death — $10,000 alive.</p>
+        <p>Walker published a strengthened second and then third edition. He refused to be silenced or to flee. The Appeal is now recognized as the most radical anti-slavery document of its era and a foundational text in the history of Black political thought.</p>
+      </div>
+      <div class="appeal-img">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Walker%27s_appeal.jpg/440px-Walker%27s_appeal.jpg"
+          alt="Title page of Walker's Appeal, 1829"
+          onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/3/3e/Walker%27s_appeal.jpg';"
+        />
+        <div class="portrait-caption">Title page — Walker's Appeal, Second Edition (1830)</div>
+      </div>
+    </div>
+
+    <div class="appeal-blockquote">
+      <q>I ask you, had you not rather be killed than to be a slave to a tyrant, who takes the life of your mother, wife, and dear little children?</q>
+      <cite>— David Walker, Appeal, Article I (1829)</cite>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--brown);margin-bottom:1.2rem;">The Four Articles</h3>
+    <div class="articles-grid">
+      <div class="article-box">
+        <div class="art-num">Article I</div>
+        <h4>Our Wretchedness in Consequence of Slavery</h4>
+        <p>Walker examines the brutal nature of American slavery, arguing it surpassed any servitude in world history, and calls on enslaved people to refuse to accept their condition.</p>
+      </div>
+      <div class="article-box">
+        <div class="art-num">Article II</div>
+        <h4>Our Wretchedness in Consequence of Ignorance</h4>
+        <p>Walker argues that denying Black Americans education was slavery's most insidious weapon — and that the pursuit of knowledge was both a right and a revolutionary act.</p>
+      </div>
+      <div class="article-box">
+        <div class="art-num">Article III</div>
+        <h4>Our Wretchedness in Consequence of the Preachers</h4>
+        <p>A withering critique of white clergy who invoked God to justify slavery. Walker argued that true Christianity was wholly incompatible with human bondage.</p>
+      </div>
+      <div class="article-box">
+        <div class="art-num">Article IV</div>
+        <h4>Our Wretchedness in Consequence of the Colonizing Plan</h4>
+        <p>Walker rejects deportation to Africa: "America is more our country than it is the whites — we have enriched it with our blood and tears." Black Americans belonged here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="label">Historical Images</div>
+    <h2 class="heading">Gallery</h2>
+    <div class="gold-rule"></div>
+    <p style="color:var(--aged);font-size:.88rem;margin-bottom:2rem;font-style:italic;">Click any image to enlarge.</p>
+
+    <div class="gallery-grid">
+
+      <div class="g-item g-tall"
+           onclick="openLightbox(this)"
+           data-cap="Portrait believed to be David Walker, ca. 1830">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/DavidWalker.jpg/440px-DavidWalker.jpg"
+             alt="Portrait believed to be David Walker"
+             onerror="this.onerror=null;this.src='https://cdn.britannica.com/72/172-050-52614E40/David-Walker.jpg';"/>
+        <div class="g-caption">Portrait believed to be David Walker, ca. 1830</div>
+      </div>
+
+      <div class="g-item"
+           onclick="openLightbox(this)"
+           data-cap="Walker's Appeal — title page, first edition, 1829">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Walker%27s_appeal.jpg/440px-Walker%27s_appeal.jpg"
+             alt="Walker's Appeal title page"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/3/3e/Walker%27s_appeal.jpg';"/>
+        <div class="g-caption">Walker's Appeal — title page, 1829</div>
+      </div>
+
+      <div class="g-item"
+           onclick="openLightbox(this)"
+           data-cap="Freedom's Journal — first African American-owned newspaper, founded 1827">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Freedoms_Journal_Cover.jpg/440px-Freedoms_Journal_Cover.jpg"
+             alt="Freedom's Journal front page 1827"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/8/82/Freedoms_Journal_Cover.jpg';"/>
+        <div class="g-caption">Freedom's Journal — first Black-owned newspaper (1827)</div>
+      </div>
+
+      <div class="g-item g-wide"
+           onclick="openLightbox(this)"
+           data-cap="Boston's Beacon Hill — home of David Walker and the free Black community he led">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Smith_court_boston_2004.jpg/1280px-Smith_court_boston_2004.jpg"
+             alt="Beacon Hill Boston Smith Court"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/African_Meeting_House_Boston.jpg/1280px-African_Meeting_House_Boston.jpg';"/>
+        <div class="g-caption">Beacon Hill, Boston — Walker's neighborhood and community</div>
+      </div>
+
+      <div class="g-item"
+           onclick="openLightbox(this)"
+           data-cap="'Am I Not a Man and a Brother' — Wedgwood abolitionist medallion, ca. 1787, widely used in the movement Walker joined">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Wedgwood_-_Am_I_Not_a_Man_and_a_Brother.jpg/440px-Wedgwood_-_Am_I_Not_a_Man_and_a_Brother.jpg"
+             alt="Am I Not a Man and a Brother abolitionist medallion"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/1/1c/Wedgwood_-_Am_I_Not_a_Man_and_a_Brother.jpg';"/>
+        <div class="g-caption">"Am I Not a Man and a Brother" — abolitionist emblem, 1787</div>
+      </div>
+
+      <div class="g-item"
+           onclick="openLightbox(this)"
+           data-cap="African Meeting House, Beacon Hill, Boston — the spiritual center of Walker's community, built 1806">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/African_Meeting_House_Boston.jpg/640px-African_Meeting_House_Boston.jpg"
+             alt="African Meeting House Boston"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/4/40/African_Meeting_House_Boston.jpg';"/>
+        <div class="g-caption">African Meeting House, Beacon Hill — Walker's spiritual home</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <span id="lb-close" onclick="closeLightbox()">&#215;</span>
+  <img id="lb-img" src="" alt=""/>
+  <div id="lb-cap"></div>
+</div>
+
+<!-- ACTION PLAN -->
+<section id="action" class="section">
+  <div class="section-inner">
+    <div class="label">Continue the Work</div>
+    <h2 class="heading">Action Plan</h2>
+    <div class="gold-rule"></div>
+    <p style="max-width:700px;margin-bottom:.5rem;">David Walker believed knowledge, unity, and action were the only tools that could dismantle oppression. Here is how you can carry his legacy forward today.</p>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <div class="action-num">01</div>
+        <h3>Read the Appeal</h3>
+        <p>The full text is in the public domain. Reading Walker's own words is the most direct way to encounter his mind and his radical message.</p>
+        <a href="https://docsouth.unc.edu/nc/walker/walker.html" target="_blank">Read the full text →</a>
+      </div>
+      <div class="action-card">
+        <div class="action-num">02</div>
+        <h3>Educate Others</h3>
+        <p>Walker is too often absent from school curricula. Share his story — especially with young people who deserve to know this history.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-num">03</div>
+        <h3>Support Literacy</h3>
+        <p>Slaveholders made Black literacy illegal because knowledge meant power. Support a local library, tutoring program, or adult literacy initiative in Walker's honor.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-num">04</div>
+        <h3>Champion Civil Rights</h3>
+        <p>Walker's fight continues in organizations combating mass incarceration, voter suppression, and systemic inequality. Find one and get involved.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-num">05</div>
+        <h3>Vote &amp; Organize</h3>
+        <p>Walker fought for Black political power when it was violently denied. Honor that sacrifice by registering, voting, and encouraging civic participation in your community.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-num">06</div>
+        <h3>Visit Historic Boston</h3>
+        <p>Walk the north slope of Beacon Hill where Walker lived. The NPS Boston African American National Historic Site offers walking tours through his world.</p>
+        <a href="https://www.nps.gov/boaf/index.htm" target="_blank">NPS Historic Site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FURTHER READING -->
+<section id="reading" class="section">
+  <div class="section-inner">
+    <div class="label">Learn More</div>
+    <h2 class="heading">Further Reading &amp; Resources</h2>
+    <div class="gold-rule"></div>
+    <ul class="reading-list">
+      <li>
+        <a href="https://docsouth.unc.edu/nc/walker/walker.html" target="_blank">Walker's Appeal — Full Text</a>
+        <span class="rdesc">UNC Documenting the American South — public domain, free to read</span>
+        <span class="rtype">Primary Source</span>
+      </li>
+      <li>
+        <a href="https://www.nps.gov/people/david-walker.htm" target="_blank">David Walker — National Park Service</a>
+        <span class="rdesc">Scholarly NPS biography with historical context and citations</span>
+        <span class="rtype">Biographical</span>
+      </li>
+      <li>
+        <a href="https://www.britannica.com/biography/David-Walker" target="_blank">David Walker — Encyclopaedia Britannica</a>
+        <span class="rdesc">Concise academic overview of his life and significance</span>
+        <span class="rtype">Reference</span>
+      </li>
+      <li>
+        <a href="https://thewestendmuseum.org/history/era/west-boston/david-walker/" target="_blank">David Walker — The West End Museum, Boston</a>
+        <span class="rdesc">Detailed look at his life in Boston's Beacon Hill community</span>
+        <span class="rtype">Local History</span>
+      </li>
+      <li>
+        <a href="https://content.boston.gov/news/david-walker-bostons-fiery-anti-slavery-writer" target="_blank">Boston's Fiery Anti-Slavery Writer — Boston.gov</a>
+        <span class="rdesc">City of Boston's official profile and his Boston years</span>
+        <span class="rtype">City Profile</span>
+      </li>
+      <li>
+        <a href="https://www.pbs.org/wgbh/aia/part4/4p2930.html" target="_blank">David Walker — PBS: Africans in America</a>
+        <span class="rdesc">PBS documentary companion resource with historical analysis</span>
+        <span class="rtype">Documentary</span>
+      </li>
+      <li>
+        <a href="https://www.americanyawp.com/reader/religion-and-reform/david-walkers-appeal-to-the-colored-citizens-of-the-world-1829/" target="_blank">Appeal Excerpts — American Yawp Reader</a>
+        <span class="rdesc">Selected passages with academic context for students and educators</span>
+        <span class="rtype">Academic</span>
+      </li>
+      <li>
+        <a href="https://www.biography.com/activists/david-walker" target="_blank">David Walker — Biography.com</a>
+        <span class="rdesc">Accessible overview of his life, the Appeal, and his lasting influence</span>
+        <span class="rtype">Biographical</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>David Walker</strong> &nbsp;·&nbsp; September 28, 1796 – August 6, 1830 &nbsp;·&nbsp; Boston, Massachusetts</p>
+  <p style="margin-top:.5rem;font-style:italic;">"I write without the fear of man, I write in full view of my God."</p>
+  <p style="margin-top:1.2rem;opacity:.45;font-size:.72rem;">Dedicated to preserving and sharing the legacy of David Walker, abolitionist and freedom fighter.</p>
+</footer>
+
+<script>
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    const cap = el.dataset.cap || '';
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-img').alt = img.alt;
+    document.getElementById('lb-cap').textContent = cap;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e){
+    if(e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
